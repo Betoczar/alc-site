@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ALC Soluções em Elétrica</title>
+  <meta name="description" content="ALC Soluções em Elétrica — serviços elétricos profissionais em São Paulo: instalações, troca de fiação, manutenção preventiva e iluminação.">
+  <style>
+    :root{
+      --azul:#0a6cff;
+      --laranja:#ff6a00;
+      --branco:#ffffff;
+      --cinza:#f5f7fb;
+      --texto:#1f2937;
+      --texto-suave:#4b5563;
+      --borda:#e5e7eb;
+      --sombra:0 10px 25px rgba(0,0,0,.08);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji","Segoe UI Emoji";color:var(--texto);background:var(--cinza);}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--azul);color:#fff;border:0;border-radius:999px;padding:.85rem 1.25rem;font-weight:600;cursor:pointer;transition:transform .05s ease, opacity .2s ease}
+    .btn:hover{opacity:.95}
+    .btn:active{transform:translateY(1px)}
+    .btn-outline{background:#fff;color:var(--azul);border:2px solid var(--azul)}
+    .chip{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .75rem;border-radius:999px;background:#eaf1ff;color:#1245a6;font-weight:600;font-size:.85rem}
+    .badge{display:inline-block;padding:.35rem .6rem;border-radius:10px;background:#fff;border:1px solid var(--borda);font-size:.8rem;color:var(--texto-suave)}
+    .card{background:#fff;border:1px solid var(--borda);border-radius:var(--radius);box-shadow:var(--sombra)}
+    .shadow{box-shadow:var(--sombra)}
+    .grid{display:grid;gap:20px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:900px){ .grid-3{grid-template-columns:1fr 1fr} }
+    @media (max-width:640px){ .grid-3,.grid-2{grid-template-columns:1fr} }
+    header.nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--borda);z-index:50}
+    .nav-inner{height:70px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .logo{width:42px;height:42px;border-radius:10px;display:block}
+    .menu{display:flex;gap:16px;align-items:center}
+    .menu a{padding:.5rem .75rem;border-radius:10px;color:var(--texto-suave)}
+    .menu a:hover{background:var(--cinza);color:var(--texto)}
+    .hero{background:linear-gradient(180deg,#ffffff, #f3f6ff);}
+    .hero-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:50px 0}
+    @media (max-width:900px){ .hero-inner{grid-template-columns:1fr} }
+    .hero h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:.3rem 0}
+    .hero p{color:var(--texto-suave);font-size:1.05rem}
+    .kpis{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+    .kpis .item{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:.65rem .8rem;font-weight:700}
+    .section{padding:64px 0}
+    .section h2{font-size:clamp(24px,3vw,36px);margin:0 0 10px}
+    .section p.lead{color:var(--texto-suave);margin:0 0 26px}
+    .servico{padding:20px}
+    .servico h3{margin:0 0 8px}
+    .servico ul{margin:10px 0 0 18px;color:var(--texto-suave)}
+    .partners{display:flex;gap:16px;flex-wrap:wrap}
+    .partner{height:60px;min-width:120px;background:linear-gradient(135deg,#fff,#f4f4f8);border:1px solid var(--borda);border-radius:12px;display:grid;place-items:center;padding:10px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    @media (max-width:1100px){ .gallery-grid{grid-template-columns:repeat(3,1fr)} }
+    @media (max-width:780px){ .gallery-grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:520px){ .gallery-grid{grid-template-columns:1fr} }
+    .gallery-item{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--borda)}
+    .gallery-item img{width:100%;height:220px;object-fit:cover}
+    .gallery-item .actions{position:absolute;inset:auto 8px 8px auto;display:flex;gap:6px}
+    .muted{color:var(--texto-suave)}
+    .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    @media (max-width:900px){ .timeline{grid-template-columns:1fr 1fr 1fr} }
+    @media (max-width:600px){ .timeline{grid-template-columns:1fr 1fr} }
+    .timeline .step{padding:18px;border:1px solid var(--borda);border-radius:12px;background:#fff}
+    .comment{border:1px solid var(--borda);border-radius:12px;padding:16px;background:#fff}
+    .comment .meta{font-size:.9rem;color:var(--texto-suave);display:flex;gap:8px;flex-wrap:wrap}
+    .comment .admin-reply{margin-top:10px;padding:12px;border-left:3px solid var(--laranja);background:#fff7f1;border-radius:8px}
+    .admin-tools{display:none;gap:8px}
+    .admin-on .admin-tools{display:flex}
+    .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:.35rem .7rem;font-weight:700;font-size:.8rem}
+    .pill-blue{background:#eaf1ff;color:#0a3c9b}
+    .pill-orange{background:#fff2e9;color:#a24600}
+    .footer{background:#0f172a;color:#e5e7eb;padding:40px 0;margin-top:40px}
+    .footer a{color:#fff}
+    .two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+    @media (max-width:900px){ .two-col{grid-template-columns:1fr} }
+    .input, textarea, select{width:100%;padding:.9rem 1rem;border:1px solid var(--borda);border-radius:12px;background:#fff}
+    label{font-weight:600;font-size:.92rem;margin-bottom:.35rem;display:block}
+    .stack{display:flex;flex-direction:column;gap:10px}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .switch{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--borda);border-radius:999px;padding:6px 10px;background:#fff}
+    .danger{background:#fee2e2;color:#b91c1c}
+    .success{background:#e6fbe8;color:#0a6c2a}
+    .note{font-size:.9rem;color:var(--texto-suave)}
+    .accent{color:var(--laranja)}
+    .cta{background:linear-gradient(135deg,var(--azul),#3f8bff);color:#fff;border-radius:20px;padding:28px}
+    .cta .btn{background:#fff;color:var(--azul)}
+    .whats{position:fixed;right:16px;bottom:16px;z-index:60}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img class="logo" src="logo-oficial.png" alt="ALC Soluções em Elétrica logo" style="border-radius:10px;object-fit:cover">
+        <div>
+          <strong>ALC Soluções em Elétrica</strong><br/>
+          <small class="muted">Serviços elétricos com segurança e eficiência</small>
+        </div>
+      </a>
+      <nav class="menu">
+        <a href="#servicos">Serviços</a>
+        <a href="#parceiros">Parceiros</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#orcamento">Orçamento</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+    <section id="hero" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,var(--azul),var(--laranja));color:#fff;text-align:center;padding:40px">
+      <canvas id="particles-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:0"></canvas>
+      <div style="position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;">
+        <img src="logo-oficial.png" alt="ALC Soluções em Elétrica" style="max-width:320px;width:100%;height:auto;margin-bottom:20px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.4)">
+        <h1 style="font-size:2.2rem;font-weight:800;margin-bottom:10px">ALC Soluções em Elétrica</h1>
+        <p style="font-size:1.2rem;margin-bottom:20px">Precisão e segurança em cada instalação</p>
+        <a href="#orcamento" style="background:#fff;color:var(--azul);padding:12px 24px;border-radius:8px;font-weight:600;text-decoration:none;transition:0.3s">Solicitar Orçamento</a>
+      </div>
+    </section>
+    
+
+  <!-- HERO -->
+  <section id="top" class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="chip">Empresa de prestação de serviços elétricos</span>
+        <h1>Profissionalismo, segurança e <span class="accent">resultado</span> em cada projeto elétrico.</h1>
+        <p>Atendemos residencial, comercial e industrial em São Paulo. Instalações, troca de fiação, manutenção preventiva e instalação de iluminação — tudo com foco em redução de custos e conformidade às normas.</p>
+        <div class="row" style="margin-top:16px">
+          <a class="btn" href="#orcamento">Solicitar orçamento</a>
+          <a class="btn btn-outline" href="#servicos">Ver serviços</a>
+        </div>
+        <div class="kpis">
+          <div class="item">NR-10 / NR-35</div>
+          <div class="item">Atendimento rápido</div>
+          <div class="item">Garantia e relatório</div>
+        </div>
+      </div>
+      <div class="card" style="padding:20px">
+        <h3 style="margin:6px 0 2px">Contatos imediatos</h3>
+        <p class="muted">Fale direto com a equipe ALC Soluções em Elétrica</p>
+        <div class="grid grid-2" style="margin-top:10px">
+          <div class="card" style="padding:16px">
+            <div class="pill pill-blue">Telefone</div>
+            <p style="margin:.4rem 0 0"><a href="tel:+5511959578740">(11) 95957-8740</a></p>
+            <p style="margin:.2rem 0 0"><a href="tel:+5511977279325">(11) 97727-9325</a></p>
+          </div>
+          <div class="card" style="padding:16px">
+            <div class="pill pill-orange">WhatsApp</div>
+            <p style="margin:.4rem 0 0"><a id="wa1" target="_blank" rel="noreferrer">Conversar agora</a></p>
+            <p class="note">Resposta rápida • Orçamento sem custo</p>
+          </div>
+        </div>
+        <div class="card" style="padding:16px;margin-top:12px">
+          <div class="pill pill-blue">Endereço</div>
+          <p>Rua Ouro Fino, 595 – Parque Penha, São Paulo – SP</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <h2>Sobre a ALC</h2>
+        <p class="lead">Somos especialistas em soluções elétricas seguras e eficientes, com foco em economia de energia, redução de falhas e atendimento transparente.</p>
+        <div class="grid grid-3">
+          <div class="card" style="padding:18px">
+            <strong>Missão</strong>
+            <p class="muted">Entregar serviços elétricos de qualidade, com segurança, eficiência e respeito ao cliente.</p>
+          </div>
+          <div class="card" style="padding:18px">
+            <strong>Visão</strong>
+            <p class="muted">Ser referência em serviços elétricos em São Paulo, reconhecida por profissionalismo e resultado.</p>
+          </div>
+          <div class="card" style="padding:18px">
+            <strong>Valores</strong>
+            <p class="muted">Segurança, integridade, eficiência, responsabilidade socioambiental e compromisso com prazos.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="cta card">
+          <h3 style="margin:0 0 6px">Precisa de eletricista de confiança?</h3>
+          <p style="margin:0 0 16px">Atendimento em toda São Paulo. Orçamento gratuito e sem compromisso.</p>
+          <a class="btn" href="#orcamento">Pedir orçamento</a>
+        </div>
+        <div class="card" style="padding:18px;margin-top:14px">
+          <strong>Processo de trabalho</strong>
+          <div class="timeline" style="margin-top:10px">
+            <div class="step"><b>1. Briefing</b><br/><span class="muted">Entendimento da necessidade</span></div>
+            <div class="step"><b>2. Diagnóstico</b><br/><span class="muted">Vistoria e medições</span></div>
+            <div class="step"><b>3. Proposta</b><br/><span class="muted">Escopo, prazos e materiais</span></div>
+            <div class="step"><b>4. Execução</b><br/><span class="muted">Equipe qualificada</span></div>
+            <div class="step"><b>5. Validação</b><br/><span class="muted">Testes e relatório</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos" class="section" style="background:#fff">
+    <div class="container">
+      <h2>Serviços</h2>
+      <p class="lead">Soluções completas para residencial, comercial e industrial.</p>
+      <div class="grid grid-3">
+        <div class="card servico">
+          <span class="badge">Instalações elétricas</span>
+          <h3>Projetos e Instalações</h3>
+          <p class="muted">Quadros, circuitos, tomadas, aterramento e SPDA conforme normas.</p>
+          <ul>
+            <li>Reformas e ampliações</li>
+            <li>Documentação técnica</li>
+            <li>Conformidade NR-10</li>
+          </ul>
+        </div>
+        <div class="card servico">
+          <span class="badge">Troca de fiação</span>
+          <h3>Atualização e Padronização</h3>
+          <p class="muted">Substituição de cabos antigos, correção de sobrecargas e organização.</p>
+          <ul>
+            <li>Identificação de riscos</li>
+            <li>Quadros e disjuntores</li>
+            <li>Laudos e relatórios</li>
+          </ul>
+        </div>
+        <div class="card servico">
+          <span class="badge">Manutenção preventiva</span>
+          <h3>Confiabilidade e Economia</h3>
+          <p class="muted">Plano preventivo, termografia, check-lists e cronogramas.</p>
+          <ul>
+            <li>Redução de paradas</li>
+            <li>Reposição programada</li>
+            <li>Atendimento sob chamada</li>
+          </ul>
+        </div>
+        <div class="card servico">
+          <span class="badge">Iluminação</span>
+          <h3>Instalação de Iluminação</h3>
+          <p class="muted">Retrofit LED, automação, sensores e cenários.</p>
+          <ul>
+            <li>Estudo luminotécnico</li>
+            <li>Payback e ROI</li>
+            <li>Eficiência energética</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCEIROS -->
+  <section id="parceiros" class="section">
+    <div class="container">
+      <h2>Parceiros</h2>
+      <p class="lead">Marcas e empresas com as quais trabalhamos.</p>
+      
+      <div id="partnersAdmin" class="card" style="padding:16px;margin:14px 0;display:none">
+        <div class="row" style="align-items:center;justify-content:space-between">
+          <strong>Gerenciar parceiros</strong>
+          <span class="note">Envie logos (PNG/JPG) e títulos; ficam salvos no navegador.</span>
+        </div>
+        <div class="grid grid-2" style="margin-top:10px">
+          <div class="stack">
+            <label for="parcTitulo">Nome do parceiro</label>
+            <input class="input" id="parcTitulo" placeholder="Ex: Marca X"/>
+          </div>
+          <div class="stack">
+            <label for="parcArquivo">Logo (PNG/JPG)</label>
+            <input class="input" id="parcArquivo" type="file" accept="image/*"/>
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="adicionarParceiro">Adicionar parceiro</button>
+          <button class="btn danger" id="limparParceiros">Limpar parceiros</button>
+        </div>
+      </div>
+
+      <div class="partners" id="partners-list">
+        <div class="partner">Parceiro 1</div>
+        <div class="partner">Parceiro 2</div>
+        <div class="partner">Parceiro 3</div>
+        <div class="partner">Parceiro 4</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria" class="section" style="background:#fff">
+    <div class="container">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div>
+          <h2>Galeria de Fotos</h2>
+          <p class="lead">Exemplos de serviços realizados pela ALC.</p>
+        </div>
+        <div class="switch">
+          <label for="adminToggle">Modo administrador</label>
+          <input type="checkbox" id="adminToggle" />
+        </div>
+      </div>
+
+      <div id="adminPanel" class="card" style="padding:16px;margin:14px 0;display:none">
+        <div class="row" style="align-items:center;justify-content:space-between">
+          <strong>Gerenciar galeria</strong>
+          <span class="note">As fotos e comentários ficam salvos no navegador (localStorage).</span>
+        </div>
+        <div class="grid grid-2" style="margin-top:10px">
+          <div class="stack">
+            <label for="fotoTitulo">Título da foto</label>
+            <input class="input" id="fotoTitulo" placeholder="Ex: Quadro de distribuição – Residencial" />
+          </div>
+          <div class="stack">
+            <label for="fotoArquivo">Arquivo (JPG/PNG)</label>
+            <input class="input" id="fotoArquivo" type="file" accept="image/*" />
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="adicionarFoto">Adicionar foto</button>
+          <button class="btn danger" id="limparGaleria">Limpar galeria</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos" class="section">
+    <div class="container">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div>
+          <h2>Depoimentos</h2>
+          <p class="lead">O que nossos clientes dizem.</p>
+        </div>
+      </div>
+
+      <div id="comentariosLista" class="grid grid-2" style="margin-top:10px"></div>
+
+      <div class="card" style="padding:16px;margin-top:16px">
+        <strong>Deixe seu depoimento</strong>
+        <div class="grid grid-2" style="margin-top:10px">
+          <div class="stack">
+            <label for="nomeComentario">Seu nome</label>
+            <input id="nomeComentario" class="input" placeholder="Nome" />
+          </div>
+          <div class="stack">
+            <label for="notaComentario">Nota (1 a 5)</label>
+            <select id="notaComentario" class="input">
+              <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+            </select>
+          </div>
+        </div>
+        <div class="stack" style="margin-top:10px">
+          <label for="textoComentario">Comentário</label>
+          <textarea id="textoComentario" rows="4" placeholder="Como foi sua experiência?"></textarea>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="enviarComentario">Enviar</button>
+          <span class="note">Ao habilitar o modo administrador você poderá responder e excluir comentários.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORÇAMENTO -->
+  <section id="orcamento" class="section" style="background:#fff">
+    <div class="container two-col">
+      <div>
+        <h2>Solicitar Orçamento</h2>
+        <p class="lead">Preencha os dados e enviaremos uma proposta rapidamente.</p>
+        <div class="card" style="padding:16px">
+          <div class="grid grid-2">
+            <div class="stack">
+              <label for="nomeOrc">Nome</label>
+              <input id="nomeOrc" class="input" placeholder="Seu nome" />
+            </div>
+            <div class="stack">
+              <label for="emailOrc">E-mail</label>
+              <input id="emailOrc" class="input" placeholder="seu@email.com" />
+            </div>
+          </div>
+          <div class="grid grid-2" style="margin-top:10px">
+            <div class="stack">
+              <label for="telefoneOrc">Telefone/WhatsApp</label>
+              <input id="telefoneOrc" class="input" placeholder="(11) 9 9999-9999" />
+            </div>
+            <div class="stack">
+              <label for="servicoOrc">Serviço</label>
+              <select id="servicoOrc" class="input">
+                <option>Instalações elétricas</option>
+                <option>Troca de fiação</option>
+                <option>Manutenção preventiva</option>
+                <option>Instalação de iluminação</option>
+                <option>Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="stack" style="margin-top:10px">
+            <label for="msgOrc">Mensagem</label>
+            <textarea id="msgOrc" rows="4" placeholder="Descreva brevemente sua necessidade"></textarea>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn" id="btnEmail">Enviar por e-mail</button>
+            <button class="btn btn-outline" id="btnWhats">Enviar por WhatsApp</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="padding:16px">
+          <strong>Endereço</strong>
+          <p class="muted">Rua Ouro Fino, 595 – Parque Penha, São Paulo – SP</p>
+          <div class="stack">
+            <div class="pill pill-blue">Telefone</div>
+            <a href="tel:+5511959578740">(11) 95957-8740</a>
+            <a href="tel:+5511977279325">(11) 97727-9325</a>
+          </div>
+          <div class="stack" style="margin-top:10px">
+            <div class="pill pill-orange">WhatsApp</div>
+            <a id="wa2" target="_blank" rel="noreferrer">Iniciar conversa</a>
+          </div>
+          <div class="stack" style="margin-top:10px">
+            <strong>Mapa</strong>
+            <iframe title="Mapa ALC" style="width:100%;height:260px;border:0;border-radius:12px"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Rua%20Ouro%20Fino%20595%20Parque%20Penha%20S%C3%A3o%20Paulo&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div class="row" style="align-items:center;gap:12px">
+          <img class="logo" src="logo-oficial.png" alt="ALC logo" style="border-radius:10px;object-fit:cover">
+          <div>
+            <strong>ALC Soluções em Elétrica</strong><br/>
+            <small>© <span id="ano"></span> — Todos os direitos reservados.</small>
+          </div>
+        </div>
+        <div class="row" style="gap:8px">
+          <a class="badge" href="#politica">Política de Privacidade</a>
+          <a class="badge" href="#termos">Termos de Uso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE WHATS -->
+  <div class="whats">
+    <a id="waFloat" class="btn" target="_blank" rel="noreferrer">WhatsApp</a>
+  </div>
+
+  <script>
+    // ======= CONFIG EDITÁVEL =======
+    const CONFIG = {
+      whatsapp: ["+5511959578740","+5511977279325"], // pode colocar mais números
+      email: "albertoczarnecki@outlook.com",
+      adminPIN: "1234" // PIN simples para mostrar ferramentas de admin
+    };
+
+    // util
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    // Ano no rodapé
+    $("#ano").textContent = new Date().getFullYear();
+
+    // Links WhatsApp
+    function waLink(msg="Olá! Gostaria de um orçamento com a ALC Soluções em Elétrica."){
+      const number = CONFIG.whatsapp[0] || "+5511959578740";
+      const text = encodeURIComponent(msg);
+      return `https://wa.me/${number}?text=${text}`;
+    }
+    $("#wa1").href = waLink();
+    $("#wa2").href = waLink();
+    $("#waFloat").href = waLink("Olá! Vim pelo site e preciso de ajuda com serviços elétricos.");
+
+    // ======= GALERIA (localStorage) =======
+    const GAL_KEY = "alc_gallery_v1";
+    function getGallery(){ try{ return JSON.parse(localStorage.getItem(GAL_KEY)||"[]"); }catch(e){ return [] } }
+    function setGallery(items){ localStorage.setItem(GAL_KEY, JSON.stringify(items)); renderGallery(); }
+
+    function renderGallery(){
+      const grid = $("#galleryGrid");
+      const items = getGallery();
+      grid.innerHTML = "";
+      if(items.length===0){
+        const empty = document.createElement("div");
+        empty.className="card";
+        empty.style.padding="16px";
+        empty.textContent="Nenhuma foto cadastrada ainda.";
+        grid.appendChild(empty);
+        return;
+      }
+      items.forEach((it, idx)=>{
+        const el = document.createElement("div");
+        el.className = "gallery-item";
+        el.innerHTML = `
+          <img src="${it.data}" alt="${it.title||'Foto'}">
+          <div style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;padding:6px 10px;border-radius:10px;font-size:.9rem">${it.title||"Sem título"}</div>
+          <div class="actions admin-tools">
+            <button class="btn danger" data-del="${idx}">Excluir</button>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+      // excluir
+      $$(".actions [data-del]").forEach(btn=>{
+        btn.addEventListener("click", e=>{
+          const idx = +e.currentTarget.getAttribute("data-del");
+          const items = getGallery(); items.splice(idx,1); setGallery(items);
+        });
+      });
+      // alterna classe admin
+      document.body.classList.toggle("admin-on", adminEnabled);
+    }
+
+    // upload foto
+    $("#adicionarFoto")?.addEventListener("click", async ()=>{
+      const file = $("#fotoArquivo").files[0];
+      const title = $("#fotoTitulo").value.trim();
+      if(!file){ alert("Selecione um arquivo de imagem."); return; }
+      const reader = new FileReader();
+      reader.onload = function(){
+        const items = getGallery();
+        items.unshift({ title, data: reader.result, createdAt: Date.now() });
+        setGallery(items);
+        $("#fotoArquivo").value = "";
+        $("#fotoTitulo").value = "";
+      };
+      reader.readAsDataURL(file);
+    });
+    $("#limparGaleria")?.addEventListener("click", ()=>{
+      if(confirm("Tem certeza que deseja limpar toda a galeria?")) setGallery([]);
+    });
+
+    // ======= DEPOIMENTOS (localStorage) =======
+    const DEP_KEY = "alc_deps_v1";
+    function getDeps(){ try{ return JSON.parse(localStorage.getItem(DEP_KEY)||"[]"); }catch(e){ return [] } }
+    function setDeps(items){ localStorage.setItem(DEP_KEY, JSON.stringify(items)); renderDeps(); }
+
+    function renderDeps(){
+      const wrap = $("#comentariosLista");
+      const items = getDeps();
+      wrap.innerHTML = "";
+      if(items.length===0){
+        const empty = document.createElement("div");
+        empty.className="card";
+        empty.style.padding="16px";
+        empty.textContent="Ainda não há depoimentos. Seja o primeiro a comentar!";
+        wrap.appendChild(empty);
+        return;
+      }
+      items.forEach((c, idx)=>{
+        const el = document.createElement("div");
+        el.className = "comment";
+        const stars = "★".repeat(c.stars||5) + "☆".repeat(5-(c.stars||5));
+        el.innerHTML = `
+          <div class="meta"><b>${c.name||"Cliente"}</b> • ${new Date(c.createdAt).toLocaleDateString()} • <span>${stars}</span></div>
+          <p style="margin:.4rem 0 .6rem">${c.text||""}</p>
+          ${c.reply? `<div class="admin-reply"><strong>Resposta ALC:</strong><br/>${c.reply}</div>`:""}
+          <div class="admin-tools" style="margin-top:8px">
+            <input class="input" placeholder="Responder como ALC" data-reply="${idx}" value="${c.reply||""}" />
+            <button class="btn" data-save-reply="${idx}">Responder</button>
+            <button class="btn danger" data-delc="${idx}">Excluir</button>
+          </div>
+        `;
+        wrap.appendChild(el);
+      });
+      // bind admin actions
+      $$("[data-save-reply]").forEach(btn=>{
+        btn.addEventListener("click", e=>{
+          const idx = +e.currentTarget.getAttribute("data-save-reply");
+          const input = $(`[data-reply="${idx}"]`);
+          const items = getDeps(); items[idx].reply = input.value.trim(); setDeps(items);
+        });
+      });
+      $$("[data-delc]").forEach(btn=>{
+        btn.addEventListener("click", e=>{
+          const idx = +e.currentTarget.getAttribute("data-delc");
+          const items = getDeps(); items.splice(idx,1); setDeps(items);
+        });
+      });
+      document.body.classList.toggle("admin-on", adminEnabled);
+    }
+
+    $("#enviarComentario")?.addEventListener("click", ()=>{
+      const name = $("#nomeComentario").value.trim() || "Cliente";
+      const stars = +$("#notaComentario").value || 5;
+      const text = $("#textoComentario").value.trim();
+      if(!text){ alert("Escreva seu comentário."); return; }
+      const items = getDeps();
+      items.unshift({ name, stars, text, createdAt: Date.now(), reply: "" });
+      setDeps(items);
+      $("#nomeComentario").value = "";
+      $("#textoComentario").value = "";
+      $("#notaComentario").value = "5";
+    });
+
+    // ======= ADMIN TOGGLE (PIN simples) =======
+    let adminEnabled = false;
+    $("#adminToggle")?.addEventListener("change", (e)=>{
+      if(e.target.checked){
+        const pin = prompt("Digite o PIN de administrador:");
+        if(pin === CONFIG.adminPIN){
+          adminEnabled = true;
+          $("#adminPanel").style.display = "block";
+          document.body.classList.add("admin-on"); $("#partnersAdmin").style.display = "block";
+        } else {
+          alert("PIN incorreto.");
+          e.target.checked = false;
+        }
+      } else {
+        adminEnabled = false;
+        $("#adminPanel").style.display = "none";
+        document.body.classList.remove("admin-on"); $("#partnersAdmin").style.display = "none";
+      }
+    });
+
+    // ======= ORÇAMENTO (mailto / WhatsApp) =======
+    $("#btnEmail")?.addEventListener("click", ()=>{
+      const nome = $("#nomeOrc").value.trim();
+      const email = $("#emailOrc").value.trim();
+      const tel = $("#telefoneOrc").value.trim();
+      const serv = $("#servicoOrc").value;
+      const msg = $("#msgOrc").value.trim();
+      const subject = encodeURIComponent("Solicitação de orçamento – ALC Soluções em Elétrica");
+      const body = encodeURIComponent(`Nome: ${nome}\nE-mail: ${email}\nTelefone: ${tel}\nServiço: ${serv}\n\nMensagem:\n${msg}`);
+      window.location.href = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
+    });
+    $("#btnWhats")?.addEventListener("click", ()=>{
+      const nome = $("#nomeOrc").value.trim();
+      const tel = $("#telefoneOrc").value.trim();
+      const serv = $("#servicoOrc").value;
+      const msg = $("#msgOrc").value.trim();
+      const texto = `Olá! Sou ${nome||"cliente"}. Telefone: ${tel}. Quero orçamento para: ${serv}. Detalhes: ${msg}`;
+      window.open(waLink(texto), "_blank");
+    });
+
+    
+    // ======= PARCEIROS (localStorage) =======
+    const PART_KEY = "alc_partners_v1";
+    function getParts(){ try{ return JSON.parse(localStorage.getItem(PART_KEY)||"[]"); }catch(e){ return [] } }
+    function setParts(items){ localStorage.setItem(PART_KEY, JSON.stringify(items)); renderParts(); }
+
+    function renderParts(){
+      const wrap = $("#partners-list");
+      const items = getParts();
+      wrap.innerHTML = "";
+      if(items.length===0){
+        ["Parceiro 1","Parceiro 2","Parceiro 3","Parceiro 4"].forEach(n=>{
+          const d=document.createElement("div");
+          d.className="partner"; d.textContent=n; wrap.appendChild(d);
+        });
+        return;
+      }
+      items.forEach((p, idx)=>{
+        const box = document.createElement("div");
+        box.className = "partner";
+        box.style.position = "relative";
+        if(p.data){
+          box.innerHTML = `<img alt="${p.title||'Parceiro'}" src="${p.data}" style="max-height:100%;max-width:100%;object-fit:contain">`;
+        }else{
+          box.textContent = p.title || "Parceiro";
+        }
+        const tools = document.createElement("div");
+        tools.className = "admin-tools";
+        tools.style.position = "absolute";
+        tools.style.right = "8px"; tools.style.bottom = "8px";
+        tools.innerHTML = `<button class="btn danger" data-delp="${idx}">Excluir</button>`;
+        box.appendChild(tools);
+        wrap.appendChild(box);
+      });
+      $$("[data-delp]").forEach(btn=>{
+        btn.addEventListener("click", e=>{
+          const idx = +e.currentTarget.getAttribute("data-delp");
+          const items = getParts(); items.splice(idx,1); setParts(items);
+        });
+      });
+      document.body.classList.toggle("admin-on", adminEnabled);
+      $("#partnersAdmin").style.display = adminEnabled ? "block" : "none";
+    }
+
+    $("#adicionarParceiro")?.addEventListener("click", ()=>{
+      const file = $("#parcArquivo").files[0];
+      const title = $("#parcTitulo").value.trim();
+      if(!file && !title){ alert("Adicione um logo (imagem) ou ao menos um nome."); return; }
+      if(file){
+        const r = new FileReader();
+        r.onload = function(){
+          const items = getParts();
+          items.unshift({ title, data: r.result, createdAt: Date.now() });
+          setParts(items);
+          $("#parcArquivo").value=""; $("#parcTitulo").value="";
+        };
+        r.readAsDataURL(file);
+      } else {
+        const items = getParts();
+        items.unshift({ title, data: "", createdAt: Date.now() });
+        setParts(items);
+        $("#parcTitulo").value="";
+      }
+    });
+    $("#limparParceiros")?.addEventListener("click", ()=>{
+      if(confirm("Deseja remover todos os parceiros?")) setParts([]);
+    });
+
+    // Render inicial
+    renderGallery();
+    renderDeps();
+  </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const canvas = document.getElementById("particles-canvas");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function createParticles() {
+    particles = [];
+    for (let i = 0; i < 60; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 3 + 1,
+        dx: (Math.random() - 0.5) * 0.5,
+        dy: (Math.random() - 0.5) * 0.5,
+        opacity: Math.random()
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let p of particles) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 215, 0," + (0.5 + 0.5 * Math.sin(Date.now()/500 + p.x)) + ")";
+      ctx.fill();
+
+      p.x += p.dx;
+      p.y += p.dy;
+
+      if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    }
+    requestAnimationFrame(draw);
+  }
+
+  createParticles();
+  draw();
+});
+</script>
+
+</body>
+</html>
